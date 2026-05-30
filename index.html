@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyson - El Terror de 7 Meses</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap');
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #1a1a1a;
+      --gold: #f5c518;
+      --orange: #ff6b35;
+      --cream: #fff8e7;
+      --red: #e63946;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      border-bottom: 2px solid var(--gold);
+    }
+    nav a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      background: radial-gradient(ellipse at center, #1f1f1f 0%, #0a0a0a 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '🐾';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.04;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      background: var(--red);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(5rem, 20vw, 12rem);
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 4px 4px 0 var(--orange), 8px 8px 0 rgba(0,0,0,0.4);
+      letter-spacing: 4px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: #ccc;
+      margin-top: 1rem;
+      max-width: 600px;
+    }
+    .hero-sub em {
+      color: var(--orange);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .hero-emoji-row {
+      display: flex;
+      gap: 1rem;
+      font-size: 2.5rem;
+      margin-top: 2rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 2rem;
+      animation: bounce 1.5s infinite;
+      color: var(--gold);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      letter-spacing: 3px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ── WANTED POSTER ── */
+    #wanted {
+      background: var(--dark);
+    }
+    .wanted-poster {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #f5e6c8;
+      color: #2a1a00;
+      border: 8px solid #8b6914;
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,0,0,0.1);
+      position: relative;
+      transform: rotate(-1deg);
+    }
+    .wanted-poster::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 2px solid #8b6914;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .wanted-header {
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 8px;
+      color: #5a3e00;
+      margin-bottom: 0.3rem;
+    }
+    .wanted-title {
+      font-family: 'Bangers', cursive;
+      font-size: 4rem;
+      color: #2a1a00;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: 3px;
+    }
+    .wanted-photo {
+      width: 180px;
+      height: 220px;
+      background: linear-gradient(135deg, #3a3a3a 0%, #111 100%);
+      margin: 1rem auto;
+      border: 3px solid #8b6914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .wanted-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .wanted-name {
+      font-family: 'Bangers', cursive;
+      font-size: 3rem;
+      margin: 0.5rem 0;
+      color: #2a1a00;
+      letter-spacing: 5px;
+    }
+    .wanted-crimes {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: left;
+      margin: 1rem 0;
+      padding: 0 0.5rem;
+      line-height: 1.8;
+      color: #3a2800;
+    }
+    .wanted-crimes li { list-style: none; }
+    .wanted-crimes li::before { content: '✦ '; color: #8b6914; }
+    .wanted-reward {
+      font-family: 'Bangers', cursive;
+      font-size: 1.8rem;
+      border-top: 2px solid #8b6914;
+      padding-top: 0.8rem;
+      margin-top: 1rem;
+      color: #2a1a00;
+      letter-spacing: 2px;
+    }
+    .wanted-reward span {
+      font-size: 2.5rem;
+      color: var(--red);
+    }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--black);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--dark);
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .stat-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-family: 'Bangers', cursive;
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    .stat-note {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+
+    /* ── GALLERY ── */
+    #galeria {
+      background: #111;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      background: var(--dark);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #222;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      transform: scale(1.03) rotate(1deg);
+      border-color: var(--gold);
+    }
+    .gallery-item:nth-child(even):hover { transform: scale(1.03) rotate(-1deg); }
+    .gallery-photo {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-placeholder {
+      width: 100%;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      color: #555;
+    }
+    .gallery-placeholder span {
+      font-size: 0.8rem;
+      font-family: 'Nunito', sans-serif;
+      margin-top: 0.5rem;
+      color: #444;
+    }
+    .gallery-caption {
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
+      color: #ccc;
+      font-weight: 700;
+    }
+    .gallery-caption small {
+      display: block;
+      color: #666;
+      font-weight: 400;
+      margin-top: 0.2rem;
+      font-size: 0.75rem;
+    }
+
+    /* ── CHRONICLES ── */
+    #cronicas {
+      background: var(--dark);
+    }
+    .timeline {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gold), var(--orange), var(--red));
+      border-radius: 3px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      background: #1a1a1a;
+      border-radius: 12px;
+      border: 1px solid #333;
+    }
+    .timeline-item::before {
+      content: attr(data-emoji);
+      position: absolute;
+      left: -1.5rem;
+      top: 1.5rem;
+      font-size: 1.5rem;
+      background: var(--black);
+      padding: 0.2rem;
+      border-radius: 50%;
+    }
+    .timeline-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-title {
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--cream);
+    }
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    /* ── PERSONALITY ── */
+    #personalidad {
+      background: var(--black);
+    }
+    .personality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .personality-card {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 2rem;
+      border-left: 4px solid var(--gold);
+      transition: transform 0.3s;
+    }
+    .personality-card:nth-child(2) { border-color: var(--orange); }
+    .personality-card:nth-child(3) { border-color: var(--red); }
+    .personality-card:nth-child(4) { border-color: #a8dadc; }
+    .personality-card:hover { transform: translateX(4px); }
+    .personality-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .personality-title {
+      font-weight: 900;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+    .personality-card:nth-child(2) .personality-title { color: var(--orange); }
+    .personality-card:nth-child(3) .personality-title { color: var(--red); }
+    .personality-card:nth-child(4) .personality-title { color: #a8dadc; }
+    .personality-text {
+      font-size: 0.9rem;
+      color: #aaa;
+      line-height: 1.7;
+    }
+    .personality-text strong { color: var(--cream); }
+
+    /* ── PAPA ── */
+    #papa {
+      background: linear-gradient(135deg, #0d0d0d, #1a0a00);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .papa-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(245,197,24,0.05);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+    }
+    .papa-emoji { font-size: 5rem; margin-bottom: 1rem; display: block; }
+    .papa-title {
+      font-family: 'Bangers', cursive;
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+    .papa-text {
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+    .papa-text strong { color: var(--cream); }
+    .papa-meter {
+      margin-top: 2rem;
+      text-align: left;
+    }
+    .meter-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .meter-bar {
+      height: 14px;
+      background: #222;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--gold), var(--orange));
+      animation: fillBar 2s ease forwards;
+      width: 0;
+    }
+    @keyframes fillBar {
+      to { width: var(--pct); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 2px solid #1a1a1a;
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #555;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--gold); }
+    footer p { margin-top: 0.5rem; }
+
+    /* ── BITE WARNING BANNER ── */
+    .warning-banner {
+      background: repeating-linear-gradient(
+        45deg,
+        var(--gold),
+        var(--gold) 20px,
+        var(--black) 20px,
+        var(--black) 40px
+      );
+      padding: 0.8rem;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--black);
+      position: sticky;
+      top: 56px;
+      z-index: 99;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .wanted-poster { transform: none; }
+      nav { gap: 1rem; font-size: 0.75rem; }
+      .warning-banner { top: 98px; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero">Inicio</a>
+    <a href="#wanted">Se Busca</a>
+    <a href="#personalidad">Carácter</a>
+    <a href="#galeria">Fotos</a>
+    <a href="#cronicas">Crónicas</a>
+    <a href="#papa">El Papá</a>
+  </nav>
+
+  <!-- WARNING BANNER -->
+  <div class="warning-banner">
+    ⚠️ AVISO: Puede que te muerda · ZONA DE ALTO PELIGRO · 7 MESES · PELIGROSÍSIMO ⚠️
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-badge">🐶 Mascota Oficial de la Familia · Est. 2024</div>
+    <h1 class="hero-title">TYSON</h1>
+    <p class="hero-sub">
+      7 meses. Black. Fluffy. <em>Absolutamente fuera de control.</em><br>
+      Bienvenido a la web oficial del perro más travieso, comilón y adorable del barrio.
+    </p>
+    <div class="hero-emoji-row">
+      🐾&nbsp;🦷&nbsp;🍗&nbsp;👴&nbsp;💥
+    </div>
+    <div class="scroll-hint">↓</div>
+  </section>
+
+  <!-- WANTED POSTER -->
+  <section id="wanted">
+    <h2 class="section-title">SE BUSCA</h2>
+    <p class="section-subtitle">Por múltiples crímenes contra la humanidad (y los muebles)</p>
+
+    <div class="wanted-poster">
+      <div class="wanted-header">⚠ &nbsp; S E &nbsp; B U S C A &nbsp; ⚠</div>
+      <div class="wanted-title">VIVO O ASLEEP<br><small style="font-size:1rem;letter-spacing:2px">(probablemente dormido en el sofá)</small></div>
+
+      <div class="wanted-photo">
+        <!-- Reemplaza el 🐶 con <img src="foto_tyson.jpg" alt="Tyson"> si tienes la foto -->
+        🐶
+      </div>
+
+      <div class="wanted-name">T Y S O N</div>
+      <div style="font-size:0.7rem;letter-spacing:4px;font-weight:700;color:#5a3e00">CANICHE NEGRO · 7 MESES</div>
+
+      <ul class="wanted-crimes">
+        <li>Atacar tobillos sin previo aviso ni remordimiento</li>
+        <li>Robar comida con velocidad sobrehumana</li>
+        <li>Destrucción sistemática de calzado ajeno</li>
+        <li>Monopolio emocional del Padre de la Familia™</li>
+        <li>Ignorar órdenes con descaro absoluto</li>
+        <li>Hacerse el inocente después de cada crimen</li>
+        <li>Ser demasiado guapo para que le riñan</li>
+      </ul>
+
+      <div class="wanted-reward">
+        RECOMPENSA<br>
+        <span>1 CHUCHE</span><br>
+        <small style="font-size:0.6rem;letter-spacing:2px">O toda la bolsa si viene sin morder</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <h2 class="section-title">ESTADÍSTICAS</h2>
+    <p class="section-subtitle">Datos oficiales del Comité de Supervisión de Tyson</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-emoji">🦷</div>
+        <div class="stat-label">Nivel de Mordisco</div>
+        <div class="stat-value">9000+</div>
+        <div class="stat-note">Ya ha mordido más veces que años tiene</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-emoji">🍗</div>
+        <div class="stat-label">Obsesión por Comer</div>
+        <div class="stat-value">∞</div>
+        <div class="stat-note">Siempre con hambre. Sin excepciones.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-emoji">👴</div>
+        <div class="stat-label">Adicción al Papá</div>
+        <div class="stat-value">100%</div>
+        <div class="stat-note">Sigue a papá hasta al baño</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-emoji">😈</div>
+        <div class="stat-label">Nivel Travesura</div>
+        <div class="stat-value">MAX</div>
+        <div class="stat-note">Los muebles lo confirman</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-emoji">🛡️</div>
+        <div class="stat-label">Remordimiento</div>
+        <div class="stat-value">0%</div>
+        <div class="stat-note">Ninguno. Cero. Nada de nada.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-emoji">🥰</div>
+        <div class="stat-label">Adorabilidad</div>
+        <div class="stat-value">TOP 1</div>
+        <div class="stat-note">Por eso se lo perdonamos todo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALIDAD -->
+  <section id="personalidad">
+    <h2 class="section-title">CARÁCTER</h2>
+    <p class="section-subtitle">Un psicólogo canino se echó a llorar al conocerle</p>
+
+    <div class="personality-grid">
+      <div class="personality-card">
+        <div class="personality-icon">😈</div>
+        <div class="personality-title">El Travieso</div>
+        <div class="personality-text">
+          Tyson no rompe cosas por accidente. Las rompe <strong>con intención artística</strong>.
+          Cada cable mordido es una obra de arte, cada zapato destrozado es un statement político.
+          A los 7 meses, ya tiene más expediente que muchos adultos.
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-icon">🍖</div>
+        <div class="personality-title">El Glotón</div>
+        <div class="personality-text">
+          Para Tyson, la comida es religión. <strong>Se lo come todo.</strong> El suyo, el tuyo,
+          el del gato del vecino si pudiera. Tiene el olfato de un sumiller y la voracidad
+          de una aspiradora industrial de última generación.
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-icon">🦷</div>
+        <div class="personality-title">El Muerdemuñecas</div>
+        <div class="personality-text">
+          No discrimina: muerde <strong>a todo el mundo por igual</strong>. Manos, tobillos,
+          pantalones, cables del cargador, el mando a distancia, las esquinas de los muebles...
+          Tyson ve el mundo como un gran mordisqueable.
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-icon">💼</div>
+        <div class="personality-title">El Leal (Solo al Papá)</div>
+        <div class="personality-text">
+          Con el resto del mundo: caos y mordiscos. Con papá: <strong>lealtad absoluta,
+          amor incondicional, sombra permanente</strong>. Si papá se sienta, Tyson está encima.
+          Si papá se levanta, Tyson le sigue. Es la bromance más tierna del barrio.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <h2 class="section-title">GALERÍA</h2>
+    <p class="section-subtitle">Evidencias fotográficas de sus crímenes y momentos tiernos</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <!-- Si tienes la foto: <img class="gallery-photo" src="tyson1.jpg" alt="Tyson en el jardín"> -->
+        <div class="gallery-placeholder">🐶<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          El Inspector del Jardín
+          <small>Inspeccionando el perímetro en busca de peligros (y bichos que morder)</small>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🐾<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          El Modelo
+          <small>Posando como si supiera lo guapo que es. Lo sabe.</small>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🌳<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          El Espía
+          <small>Asomándose detrás del árbol como si no le viéramos</small>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🚿<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          Post-Baño
+          <small>Húmedo, indignado, y con el juguete amarillo de consolación</small>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">👗<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          El Fashionista
+          <small>Con su jersey de encaje. Definitivamente el perro más elegante del edificio.</small>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">😴<span>Añade foto aquí</span></div>
+        <div class="gallery-caption">
+          Modo Off
+          <small>Los únicos 3 segundos del día que no hace daño a nadie</small>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:2rem;color:#555;font-size:0.85rem;">
+      💡 Para añadir tus fotos: sustituye los bloques de texto por <code style="color:#f5c518;">&lt;img src="tu_foto.jpg"&gt;</code>
+    </p>
+  </section>
+
+  <!-- CRÓNICAS -->
+  <section id="cronicas">
+    <h2 class="section-title">CRÓNICAS</h2>
+    <p class="section-subtitle">Un diario de sus hazañas más memorables</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item" data-emoji="🐣">
+        <span class="timeline-tag">Mes 1-2</span>
+        <div class="timeline-title">Llegada a la familia</div>
+        <div class="timeline-desc">
+          Un pequeño bulto negro y esponjoso apareció en casa. "Qué tranquilo es", dijeron.
+          "Va a ser muy fácil", dijeron. Eran inocentes entonces.
+        </div>
+      </div>
+
+      <div class="timeline-item" data-emoji="🦷">
+        <span class="timeline-tag">Mes 3</span>
+        <div class="timeline-title">El Gran Despertar de los Dientes</div>
+        <div class="timeline-desc">
+          Apareció el primer mordisco. Luego el segundo. Luego ya perdimos la cuenta.
+          La familia empezó a usar calcetines gruesos como medida de protección.
+        </div>
+      </div>
+
+      <div class="timeline-item" data-emoji="💡">
+        <span class="timeline-tag">Mes 4</span>
+        <div class="timeline-title">El Caso del Cable Masticado</div>
+        <div class="timeline-desc">
+          Tyson descubrió los cables del cargador. Los cables del cargador no sobrevivieron.
+          El presupuesto familiar en accesorios Apple aumentó un 400%.
+        </div>
+      </div>
+
+      <div class="timeline-item" data-emoji="👴">
+        <span class="timeline-tag">Mes 5</span>
+        <div class="timeline-title">La Elección del Favorito</div>
+        <div class="timeline-desc">
+          Tyson eligió a papá como su humano oficial. Desde entonces le sigue a todas partes.
+          Papá dice que le molesta. Papá miente: le encanta y lo sabe todo el mundo.
+        </div>
+      </div>
+
+      <div class="timeline-item" data-emoji="🍗">
+        <span class="timeline-tag">Mes 6</span>
+        <div class="timeline-title">El Gran Robo del Bocadillo</div>
+        <div class="timeline-desc">
+          En un movimiento de velocidad sobrehumana, Tyson robó un bocadillo de jamón de la
+          mesa. No quedaron pruebas. Solo migas y una mirada de "yo no fui".
+        </div>
+      </div>
+
+      <div class="timeline-item" data-emoji="👑">
+        <span class="timeline-tag">Mes 7 · Hoy</span>
+        <div class="timeline-title">El Reinado Continúa</div>
+        <div class="timeline-desc">
+          Siete meses de caos puro, amor incondicional y varios mordiscos después,
+          Tyson gobierna la casa con mano de hierro (y colmillos de acero).
+          Y lo peor es que no lo cambiaríamos por nada del mundo. 🖤
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EL PAPÁ -->
+  <section id="papa">
+    <div class="papa-box">
+      <span class="papa-emoji">👴🐶</span>
+      <div class="papa-title">EL GRAN AMOR</div>
+      <p class="papa-text">
+        En este mundo de mordiscos y travesuras, hay un faro de luz para Tyson: <strong>Papá</strong>.
+        La relación entre estos dos es la historia de amor más improbable y más bonita que haya
+        visto esta familia. Tyson le sigue como una sombra negra y esponjosa. Le espera en la puerta.
+        Le guarda el sitio en el sofá. Se sienta encima de él cuando puede.<br><br>
+        Papá dice: <em>"Este perro me tiene frito"</em>.
+        Pero <strong>le da el mejor trozo de su bocadillo</strong> y duerme con él en el sillón.
+        Ya sabemos quién manda de verdad.
+      </p>
+
+      <div class="papa-meter">
+        <div class="meter-label">
+          <span>Amor de Tyson por Papá</span>
+          <span>100%</span>
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" style="--pct: 100%"></div>
+        </div>
+
+        <div class="meter-label">
+          <span>Amor de Papá por Tyson (confesado)</span>
+          <span>60%</span>
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" style="--pct: 60%; background: linear-gradient(to right, #a8dadc, #457b9d);"></div>
+        </div>
+
+        <div class="meter-label">
+          <span>Amor de Papá por Tyson (real)</span>
+          <span>100%</span>
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" style="--pct: 100%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="font-size:3rem;margin-bottom:1rem">🐾</div>
+    <strong style="font-size:1.2rem">TYSON · 7 meses · Black Caniche</strong>
+    <p>El perro más travieso, comilón y adorable de la familia.</p>
+    <p style="margin-top:1rem;font-size:0.75rem">
+      Hecho con ❤️ (y varios mordiscos al teclado)
+      &nbsp;·&nbsp;
+      Ningún tobillo fue permanentemente dañado en la creación de esta web
+    </p>
+    <p style="margin-top:0.5rem;font-size:0.7rem;color:#333">
+      © 2024 Tyson Inc. · Todos los derechos mordidos reservados
+    </p>
+  </footer>
+
+  <script>
+    // Animate meter bars when they scroll into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.meter-fill').forEach(bar => {
+            bar.style.animationPlayState = 'running';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.papa-box').forEach(el => {
+      el.querySelectorAll('.meter-fill').forEach(bar => {
+        bar.style.animationPlayState = 'paused';
+      });
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
